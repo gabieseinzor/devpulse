@@ -102,6 +102,12 @@ export function useCveFeed() {
     savePins();
   }
 
+  // Ajoute l'alerte en tête de liste, après nettoyage
+  function addCve(rawCve) {
+    const clean = normalizeCveItem(rawCve);
+    if (clean !== null) cves.value.unshift(clean);
+  }
+
   // Remet tous les filtres à leur valeur de départ
   function resetFilters() {
     search.value = "";
