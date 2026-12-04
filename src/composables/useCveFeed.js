@@ -1,5 +1,8 @@
+import { ref } from "vue";
+import rawCves from "../data/cves.json";
 const ID_PATTERN = /^CVE-\d{4}-\d{5}$/;
 const ALLOWED_STACKS = ["Vue", "Node.js", "Docker", "SQL", "Autre"];
+const STORAGE_KEY = "devpulse-pinned";
 
 /**
  * Cleans a raw CVE entry.
@@ -51,4 +54,50 @@ export function normalizeCveItem(item) {
     description,
     publishedAt,
   };
+}
+
+/**
+ * Provides the CVE list and the pinned CVE ids.
+ * @returns {{ cves: object, pins: object, togglePin: Function }}
+ */
+
+export function useCveFeed() {
+  // La liste des CVE propres (les entrées invalides sont retirées)
+  const cves = ref(
+    rawCves.map(normalizeCveItem).filter((item) => item !== null),
+  );
+
+  // 1. Lire les CVE épinglées dans le navigateur
+  function readPins() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+
+  // liste des ids épinglés (au départ : ce qui est déjà sauvegardé)
+  const pins = ref(readPins());
+
+  // sauvegarder les CVE épinglées dans le navigateur
+  function savePins() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pins.value));
+    } catch {
+      // On ignore l'erreur
+    }
+  }
+
+  // fonction toggle pour épingler ou désépingler une CVE
+  function togglePin(id) {
+    if (pins.value.includes(id)) {
+      pins.value = pins.value.filter((pinnedId) => pinnedId !== id); // on retire
+    } else {
+      pins.value.push(id); // on ajoute
+    }
+    savePins();
+  }
+
+  return { cves, pins, togglePin };
 }
