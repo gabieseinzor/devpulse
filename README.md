@@ -27,7 +27,7 @@ npm run build
 | Entrée corrompue  | `cvss: null` et `stack: null`                       | CVE gardée, score 0.0, stack Autre        | OK, badge « Modérée (0.0) » et stack « Autre »    |
 | Entrées invalides | id `CVE-2026-9`, une entrée sans id, une sans titre | les 3 sont écartées, il reste 5 CVE sur 8 | OK, « Total : 5 »                                 |
 | Filtres combinés  | recherche `service` + sévérité `Critique`           | aucune CVE et un message vide             | à vérifier                                        |
-| Formulaire        | id `CVE-26-1`                                       | message d'erreur sur le champ id          | à compléter                                       |
+| Formulaire        | id `CVE-26-1`                                       | message d'erreur sur le champ id          | non réalisé (manque de temps)                                    |
 
 ## Note de veille sécurité
 
