@@ -1,0 +1,64 @@
+[
+  {
+    "id": "CVE-2026-10421",
+    "title": "Prototype Pollution in JSON parser middleware",
+    "cvss": 9.8,
+    "stack": "Node.js",
+    "description": "Unauthenticated attackers can inject arbitrary object properties via crafted JSON payloads leading to Remote Code Execution.",
+    "publishedAt": "2026-11-12"
+  },
+  {
+    "id": "CVE-2026-20899",
+    "title": "Stored XSS in markdown comment preview",
+    "cvss": 7.5,
+    "stack": "Vue",
+    "description": "Faille critique <img src=x onerror=alert('XSS')> dans le rendu HTML non échappé des commentaires utilisateurs.",
+    "publishedAt": "2026-11-18"
+  },
+  {
+    "id": "CVE-2026-30112",
+    "title": "Incomplete advisory record (corrupted feed entry)",
+    "cvss": null,
+    "stack": null,
+    "description": "Entrée volontairement incomplète pour valider la programmation défensive et les valeurs par défaut.",
+    "publishedAt": "2026-11-20"
+  },
+  {
+    "id": "CVE-2026-72091",
+    "title": "Weak session cookie flags on login endpoint",
+    "cvss": 5.9,
+    "stack": "Java",
+    "description": "Session cookies are issued without the Secure and SameSite attributes, which increases exposure to interception.",
+    "publishedAt": "2026-11-21"
+  },
+  {
+    "id": "CVE-2026-73314",
+    "title": "Denial of service via oversized request headers",
+    "cvss": 8.2,
+    "stack": "Python",
+    "description": "A request with thousands of oversized headers exhausts server memory and makes the service unavailable.",
+    "publishedAt": "2026-11-24"
+  },
+  {
+    "id": "CVE-2026-9",
+    "title": "Entry with an invalid identifier format",
+    "cvss": 6.2,
+    "stack": "Node.js",
+    "description": "Entrée volontairement invalide : l'identifiant ne respecte pas le format CVE-AAAA-NNNNN.",
+    "publishedAt": "2026-11-26"
+  },
+  {
+    "title": "Entry without identifier",
+    "cvss": 7.8,
+    "stack": "PHP",
+    "description": "Entrée volontairement sans id : elle doit être ignorée par la normalisation.",
+    "publishedAt": "2026-11-28"
+  },
+  {
+    "id": "CVE-2026-74502",
+    "cvss": 4.3,
+    "stack": "Vue",
+    "description": "Entrée volontairement sans titre : elle doit être ignorée par la normalisation.",
+    "publishedAt": "2026-12-01"
+  }
+]
