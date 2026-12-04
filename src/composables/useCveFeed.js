@@ -1,5 +1,6 @@
-import { ref } from "vue";
 import rawCves from "../data/cves.json";
+import { ref, computed } from "vue";
+
 const ID_PATTERN = /^CVE-\d{4}-\d{5}$/;
 const ALLOWED_STACKS = ["Vue", "Node.js", "Docker", "SQL", "Autre"];
 const STORAGE_KEY = "devpulse-pinned";
@@ -80,6 +81,11 @@ export function useCveFeed() {
   // liste des ids épinglés (au départ : ce qui est déjà sauvegardé)
   const pins = ref(readPins());
 
+  const search = ref("");
+  const severity = ref("Toutes"); // "Toutes" | "Critique" | "Élevée" | "Modérée"
+  const stack = ref("Toutes"); // "Toutes" | "Vue" | "Node.js" | ...
+  const pinnedOnly = ref(false);
+
   // sauvegarder les CVE épinglées dans le navigateur
   function savePins() {
     try {
@@ -99,5 +105,51 @@ export function useCveFeed() {
     savePins();
   }
 
-  return { cves, pins, togglePin };
+  function getSeverity(cvss) {
+    if (cvss >= 9) return "Critique";
+    if (cvss >= 7) return "Élevée";
+    return "Modérée";
+  }
+
+  // La liste qu'on affiche : on garde seulement les CVE qui passent tous les filtres
+  const filteredCves = computed(() => {
+    return cves.value.filter((cve) => {
+      // Ce que l'utilisateur a tapé, en minuscules
+      const text = search.value.toLowerCase();
+
+      // Rien tapé, ou le texte est dans l'id ou le titre
+      const matchesSearch =
+        text === "" ||
+        cve.id.toLowerCase().includes(text) ||
+        cve.title.toLowerCase().includes(text);
+
+      // "Toutes", ou la sévérité de cette CVE est celle choisie
+      const matchesSeverity =
+        severity.value === "Toutes" || getSeverity(cve.cvss) === severity.value;
+
+      // "Toutes", ou la stack de cette CVE est celle choisie
+      const matchesStack =
+        stack.value === "Toutes" || cve.stack === stack.value;
+
+      // Case décochée, ou la CVE est dans mes épinglées
+      const matchesPinned = !pinnedOnly.value || pins.value.includes(cve.id);
+
+      // On garde la CVE seulement si tout est ok
+      return matchesSearch && matchesSeverity && matchesStack && matchesPinned;
+    });
+  });
+
+  // Nombre de CVE affichées après filtrage
+  const displayedCount = computed(() => filteredCves.value.length);
+
+  return {
+    cves,
+    pins,
+    togglePin,
+    search,
+    severity,
+    stack,
+    pinnedOnly,
+    filteredCves,
+  };
 }
