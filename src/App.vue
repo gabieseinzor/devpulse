@@ -13,16 +13,21 @@
       <option>Modérée</option>
     </select>
     <p>Total : {{ cves.length }} / Filtrées : {{ filteredCves.length }}</p>
-    <ul>
-      <li v-for="cve in filteredCves" :key="cve.id">
-        {{ cve.id }} - {{ cve.title }}
-      </li>
-    </ul>
+    <div>
+      <CveCard
+        v-for="cve in filteredCves"
+        :key="cve.id"
+        :cve="cve"
+        :pinned="pins.includes(cve.id)"
+        @toggle-pin="togglePin"
+      />
+    </div>
   </main>
 </template>
 
 <script setup>
 import { useCveFeed } from "./composables/useCveFeed";
+import CveCard from "./components/CveCard.vue";
 
-const { cves, filteredCves, search, severity } = useCveFeed();
+const { cves, filteredCves, search, severity, pins, togglePin } = useCveFeed();
 </script>
