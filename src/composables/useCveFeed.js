@@ -10,7 +10,6 @@ const STORAGE_KEY = "devpulse-pinned";
  * @param {object} item - The raw entry.
  * @returns {object|null} The clean CVE, or null if id or title is invalid.
  */
-
 export function normalizeCveItem(item) {
   // Rejet : l'entrée n'est pas un objet utilisable
   if (typeof item !== "object" || item === null) {
@@ -56,12 +55,10 @@ export function normalizeCveItem(item) {
     publishedAt,
   };
 }
-
 /**
- * Provides the CVE list and the pinned CVE ids.
- * @returns {{ cves: object, pins: object, togglePin: Function }}
+ * Provides the CVE list, the filters and the pinned CVE ids.
+ * @returns {object} Reactive state and actions used by the interface.
  */
-
 export function useCveFeed() {
   // La liste des CVE propres (les entrées invalides sont retirées)
   const cves = ref(
@@ -105,6 +102,14 @@ export function useCveFeed() {
     savePins();
   }
 
+  // Remet tous les filtres à leur valeur de départ
+  function resetFilters() {
+    search.value = "";
+    severity.value = "Toutes";
+    stack.value = "Toutes";
+    pinnedOnly.value = false;
+  }
+
   function getSeverity(cvss) {
     if (cvss >= 9) return "Critique";
     if (cvss >= 7) return "Élevée";
@@ -142,6 +147,11 @@ export function useCveFeed() {
   // Nombre de CVE affichées après filtrage
   const displayedCount = computed(() => filteredCves.value.length);
 
+  // Nombre de CVE critiques (score >= 9) parmi celles affichées
+  const criticalCount = computed(
+    () => filteredCves.value.filter((cve) => cve.cvss >= 9).length,
+  );
+
   return {
     cves,
     pins,
@@ -151,5 +161,8 @@ export function useCveFeed() {
     stack,
     pinnedOnly,
     filteredCves,
+    displayedCount,
+    resetFilters,
+    criticalCount,
   };
 }
