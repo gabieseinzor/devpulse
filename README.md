@@ -18,6 +18,7 @@ npm run build
 - Si le score est absent ou hors de 0 à 10, je mets `0.0`. Si la stack n'est pas dans la liste, je mets `Autre`.
 - Le compteur de CVE critiques compte seulement celles qui sont affichées après les filtres.
 - Les CVE « À patcher » sont gardées dans le `localStorage`. Si son contenu est cassé, l'appli repart avec une liste vide au lieu de planter.
+- Le formulaire de déclaration (étape 3) n'a pas été réalisé dans le temps imparti.
 
 ## Jeu d'essai
 
@@ -27,7 +28,7 @@ npm run build
 | Entrée corrompue  | `cvss: null` et `stack: null`                       | CVE gardée, score 0.0, stack Autre        | OK, badge « Modérée (0.0) » et stack « Autre »    |
 | Entrées invalides | id `CVE-2026-9`, une entrée sans id, une sans titre | les 3 sont écartées, il reste 5 CVE sur 8 | OK, « Total : 5 »                                 |
 | Filtres combinés  | recherche `service` + sévérité `Critique`           | aucune CVE et un message vide             | à vérifier                                        |
-| Formulaire        | id `CVE-26-1`                                       | message d'erreur sur le champ id          | non réalisé (manque de temps)                                    |
+| Formulaire        | id `CVE-26-1`                                       | message d'erreur sur le champ id          | non réalisé (manque de temps)                     |
 
 ## Note de veille sécurité
 
